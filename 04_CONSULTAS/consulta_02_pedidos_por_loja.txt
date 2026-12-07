@@ -1,0 +1,13 @@
+
+ENUNCIADO:
+Qual é o número de pedidos em cada loja?
+
+CÓDIGO SQL:
+
+SELECT
+    l.nome AS loja,
+    COUNT(p.id_pedido) AS quantidade_pedidos
+FROM loja l
+LEFT JOIN pedido p
+    ON l.id_loja = p.id_loja
+GROUP BY l.id_loja, l.nome;

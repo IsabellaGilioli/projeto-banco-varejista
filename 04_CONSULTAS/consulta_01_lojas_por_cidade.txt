@@ -1,0 +1,12 @@
+
+ENUNCIADO:
+Retorne o número de lojas por cidade.
+
+CÓDIGO SQL:
+
+SELECT
+    cidade,
+    COUNT(*) AS quantidade_lojas
+FROM loja
+WHERE tipo_loja = 'fisica'
+GROUP BY cidade;

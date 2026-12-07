@@ -1,0 +1,14 @@
+
+ENUNCIADO:
+Quais são os produtos mais vendidos em todas as lojas?
+
+CÓDIGO SQL:
+
+SELECT
+    pr.nome AS produto,
+    SUM(ip.quantidade) AS total_vendido
+FROM item_pedido ip
+INNER JOIN produto pr
+    ON ip.id_produto = pr.id_produto
+GROUP BY pr.id_produto, pr.nome
+ORDER BY total_vendido DESC;

@@ -1,0 +1,14 @@
+
+ENUNCIADO:
+Quais são as lojas que mais oferecem produtos à venda?
+
+CÓDIGO SQL:
+
+SELECT
+    l.nome AS loja,
+    COUNT(e.id_produto) AS quantidade_produtos
+FROM loja l
+LEFT JOIN estoque e
+    ON l.id_loja = e.id_loja
+GROUP BY l.id_loja, l.nome
+ORDER BY quantidade_produtos DESC;
